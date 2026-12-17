@@ -1,0 +1,48 @@
+name: Android APK Build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'shared/**'
+      - 'gradle/**'
+      - 'build.gradle.kts'
+      - 'settings.gradle.kts'
+      - '.github/workflows/android-apk.yml'
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Gradle 8.10.2
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.10.2
+
+      - name: Build Debug APK
+        env:
+          REMOTE_DATA_URL: ${{ vars.REMOTE_DATA_URL }}
+        run: |
+          if [ -n "$REMOTE_DATA_URL" ]; then
+            gradle assembleDebug -PREMOTE_DATA_URL="$REMOTE_DATA_URL"
+          else
+            gradle assembleDebug
+          fi
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: paradisebbq-android-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 30

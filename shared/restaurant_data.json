@@ -1,0 +1,553 @@
+{
+  "restaurant": {
+    "name": "Paradise - The Barbeque",
+    "shortBrandLeft": "PARADISE",
+    "shortBrandRight": "THE BARBEQUE",
+    "tagline": "Patna's all-you-can-eat barbeque house in Kankarbagh — skewers sizzling on your own tabletop grill, a full buffet of North Indian, Chinese and biryani, and desserts to finish.",
+    "phoneDisplay": "+91 92979 99905",
+    "phoneRaw": "+919297999905",
+    "whatsappNumber": "919297999905",
+    "websiteUrl": "http://www.paradisethebarbeque.com/",
+    "googleReserveUrl": "https://www.google.com/maps/reserve/v/dine/c/ic64QTvliXs?source=pa&opi=89978449&hl=en-AU",
+    "googleReviewsUrl": "https://www.google.com/search?q=Paradise+-+The+Barbeque+Kankarbagh+Patna+reviews",
+    "address": "4th Floor, Maheshwari Complex, near Shalimar Sweets, Kankarbagh Colony More, Kankarbagh, Mithapur, Patna, Bihar 800020",
+    "shortAddress": "4th Floor, Maheshwari Complex, Kankarbagh Colony More, Patna 800020",
+    "mapQuery": "Paradise - The Barbeque, 4th Floor, Maheshwari Complex, Kankarbagh Colony More, Patna 800020",
+    "rating": "4.8",
+    "reviewCount": "847",
+    "costForTwo": "₹1,200 – ₹1,500",
+    "serviceOptions": "All you can eat · Happy-hour food · Fireplace",
+    "dailyHours": "10:00 AM – 11:30 PM"
+  },
+  "weeklyHours": [
+    { "dayOfWeek": 2, "dayName": "Monday", "hours": "10:00 AM – 11:30 PM" },
+    { "dayOfWeek": 3, "dayName": "Tuesday", "hours": "10:00 AM – 11:30 PM" },
+    { "dayOfWeek": 4, "dayName": "Wednesday", "hours": "10:00 AM – 11:30 PM" },
+    { "dayOfWeek": 5, "dayName": "Thursday", "hours": "10:00 AM – 11:30 PM" },
+    { "dayOfWeek": 6, "dayName": "Friday", "hours": "10:00 AM – 11:30 PM" },
+    { "dayOfWeek": 7, "dayName": "Saturday", "hours": "10:00 AM – 11:30 PM" },
+    { "dayOfWeek": 1, "dayName": "Sunday", "hours": "10:00 AM – 11:30 PM" }
+  ],
+  "buffetPackages": [
+    {
+      "id": "veg_buffet",
+      "tag": "VEG BUFFET",
+      "title": "PURE VEG SPREAD",
+      "priceRange": "₹600–800",
+      "isVeg": true,
+      "highlights": [
+        "Live-grill paneer tikka & veg seekh at your table",
+        "Crispy corn, chilli paneer & hara bhara kebab starters",
+        "Paneer butter masala, dal makhani & seasonal sabzi",
+        "Veg biryani, hakka noodles & assorted breads",
+        "Gulab jamun, kulfi & ice cream to finish"
+      ]
+    },
+    {
+      "id": "non_veg_buffet",
+      "tag": "NON-VEG BUFFET",
+      "title": "GRILL & MEAT SPREAD",
+      "priceRange": "₹600–800",
+      "isVeg": false,
+      "highlights": [
+        "Live-grill chicken tikka, fish barbeque & mutton seekh",
+        "Chicken pakora & chicken 65 starters",
+        "Butter chicken, kadai chicken & mutton rogan josh",
+        "Chicken dum biryani & chicken fried rice",
+        "Everything from the veg spread & dessert counter"
+      ]
+    }
+  ],
+  "signatureDishes": [
+    {
+      "id": "sig_chicken_tikka",
+      "name": "Chicken Tikka",
+      "description": "Overnight-marinated chicken, charred on your tabletop grill and finished with butter and chaat masala.",
+      "category": "FROM_THE_GRILL",
+      "isVeg": false,
+      "priceInr": 340,
+      "includedInBuffet": true,
+      "badge": "MOST LOVED",
+      "imageKey": "hero_grill"
+    },
+    {
+      "id": "sig_paneer_tikka",
+      "name": "Paneer Tikka Angara",
+      "description": "Smoky cottage-cheese cubes with peppers and onions — the veg grill's headline act.",
+      "category": "FROM_THE_GRILL",
+      "isVeg": true,
+      "priceInr": 290,
+      "includedInBuffet": true,
+      "badge": "VEG HEADLINER",
+      "imageKey": "paneer_tikka"
+    },
+    {
+      "id": "sig_mutton_seekh",
+      "name": "Mutton Seekh Kabab",
+      "description": "Hand-minced mutton with green chilli and coriander, served still sizzling on cast iron.",
+      "category": "FROM_THE_GRILL",
+      "isVeg": false,
+      "priceInr": 420,
+      "includedInBuffet": true,
+      "badge": "CHEF'S PICK",
+      "imageKey": "mutton_seekh"
+    },
+    {
+      "id": "sig_fish_bbq",
+      "name": "Fish Barbeque",
+      "description": "Ajwain-spiced whole fish, grilled crisp over live coals with fresh mint chutney.",
+      "category": "FROM_THE_GRILL",
+      "isVeg": false,
+      "priceInr": 390,
+      "includedInBuffet": true,
+      "badge": "HOUSE SPECIAL",
+      "imageKey": "fish_bbq"
+    },
+    {
+      "id": "sig_dum_biryani",
+      "name": "Chicken Dum Biryani",
+      "description": "Slow-cooked aromatic basmati rice layered with spiced chicken, saffron, and fried onions.",
+      "category": "MAINS_AND_BIRYANI",
+      "isVeg": false,
+      "priceInr": 350,
+      "includedInBuffet": true,
+      "badge": "BUFFET FAVOURITE",
+      "imageKey": "dum_biryani"
+    },
+    {
+      "id": "sig_desserts",
+      "name": "Angoori Gulab Jamun & Kulfi",
+      "description": "Warm saffron-cardamom gulab jamun paired with pistachio malai kulfi from the dessert counter.",
+      "category": "DESSERTS_AND_DRINKS",
+      "isVeg": true,
+      "priceInr": 180,
+      "includedInBuffet": true,
+      "badge": "SWEET FINISH",
+      "imageKey": "dessert_counter"
+    }
+  ],
+  "fullMenu": [
+    {
+      "id": "grill_paneer_tikka",
+      "name": "Paneer Tikka Angara",
+      "description": "Smoked paneer cubes, peppers, onions, mint chutney.",
+      "category": "FROM_THE_GRILL",
+      "isVeg": true,
+      "priceInr": 290,
+      "includedInBuffet": true,
+      "imageKey": "paneer_tikka"
+    },
+    {
+      "id": "grill_fish_bbq",
+      "name": "Fish Barbeque",
+      "description": "Ajwain-spiced whole fish, grilled crisp.",
+      "category": "FROM_THE_GRILL",
+      "isVeg": false,
+      "priceInr": 390,
+      "includedInBuffet": true,
+      "imageKey": "fish_bbq"
+    },
+    {
+      "id": "grill_chicken_tikka",
+      "name": "Chicken Tikka",
+      "description": "The house favourite — charred edges, butter finish.",
+      "category": "FROM_THE_GRILL",
+      "isVeg": false,
+      "priceInr": 340,
+      "includedInBuffet": true,
+      "badge": "MOST LOVED",
+      "imageKey": "hero_grill"
+    },
+    {
+      "id": "grill_tandoori_chicken",
+      "name": "Tandoori Chicken",
+      "description": "Half or full, clay-oven roasted with onion rings and lemon.",
+      "category": "FROM_THE_GRILL",
+      "isVeg": false,
+      "priceInr": 380,
+      "includedInBuffet": true
+    },
+    {
+      "id": "grill_murgh_malai",
+      "name": "Murgh Malai Kebab",
+      "description": "Cream-cheese and cardamom marinade, melt-in-mouth soft.",
+      "category": "FROM_THE_GRILL",
+      "isVeg": false,
+      "priceInr": 360,
+      "includedInBuffet": true
+    },
+    {
+      "id": "grill_veg_seekh",
+      "name": "Veg Seekh Kebab",
+      "description": "Seasonal vegetables and paneer, tandoor-kissed.",
+      "category": "FROM_THE_GRILL",
+      "isVeg": true,
+      "priceInr": 260,
+      "includedInBuffet": true
+    },
+    {
+      "id": "grill_mutton_seekh",
+      "name": "Mutton Seekh Kabab",
+      "description": "Hand-minced mutton, green chilli, fresh coriander.",
+      "category": "FROM_THE_GRILL",
+      "isVeg": false,
+      "priceInr": 420,
+      "includedInBuffet": true,
+      "badge": "CHEF'S PICK",
+      "imageKey": "mutton_seekh"
+    },
+    {
+      "id": "grill_mushroom_corn",
+      "name": "Grilled Mushroom & Corn",
+      "description": "Peri-peri dusted, finished on your table grill.",
+      "category": "FROM_THE_GRILL",
+      "isVeg": true,
+      "priceInr": 270,
+      "includedInBuffet": true
+    },
+    {
+      "id": "starter_crispy_corn",
+      "name": "Crispy American Corn",
+      "description": "Golden fried sweet corn tossed with cracked pepper, scallions and chilli.",
+      "category": "STARTERS",
+      "isVeg": true,
+      "priceInr": 220,
+      "includedInBuffet": true
+    },
+    {
+      "id": "starter_chilli_paneer",
+      "name": "Chilli Paneer Dry",
+      "description": "Wok-tossed cottage cheese with bell peppers, garlic and smoky soy glaze.",
+      "category": "STARTERS",
+      "isVeg": true,
+      "priceInr": 260,
+      "includedInBuffet": true
+    },
+    {
+      "id": "starter_hara_bhara",
+      "name": "Hara Bhara Kebab",
+      "description": "Crisp spinach, green pea and potato patties stuffed with spiced paneer.",
+      "category": "STARTERS",
+      "isVeg": true,
+      "priceInr": 230,
+      "includedInBuffet": true
+    },
+    {
+      "id": "starter_chicken_pakora",
+      "name": "Chicken Pakora",
+      "description": "Kankarbagh crowd-pleaser — crunchy spiced chicken bites with mint dip.",
+      "category": "STARTERS",
+      "isVeg": false,
+      "priceInr": 290,
+      "includedInBuffet": true,
+      "badge": "POPULAR"
+    },
+    {
+      "id": "starter_chicken_65",
+      "name": "Chicken 65",
+      "description": "Fiery South-style crisp chicken tempered with curry leaves and red chillies.",
+      "category": "STARTERS",
+      "isVeg": false,
+      "priceInr": 310,
+      "includedInBuffet": true
+    },
+    {
+      "id": "main_paneer_butter",
+      "name": "Paneer Butter Masala",
+      "description": "Velvety tomato-cashew makhani gravy with soft cottage cheese cubes.",
+      "category": "MAINS_AND_BIRYANI",
+      "isVeg": true,
+      "priceInr": 295,
+      "includedInBuffet": true
+    },
+    {
+      "id": "main_dal_makhani",
+      "name": "Dal Makhani",
+      "description": "Slow-simmered black lentils finished with white butter and cream.",
+      "category": "MAINS_AND_BIRYANI",
+      "isVeg": true,
+      "priceInr": 250,
+      "includedInBuffet": true
+    },
+    {
+      "id": "main_butter_chicken",
+      "name": "Butter Chicken",
+      "description": "Tandoor-charred chicken tikka simmered in rich smoked tomato gravy.",
+      "category": "MAINS_AND_BIRYANI",
+      "isVeg": false,
+      "priceInr": 360,
+      "includedInBuffet": true
+    },
+    {
+      "id": "main_kadai_chicken",
+      "name": "Kadai Chicken",
+      "description": "Roasted coriander seeds, capsicum and onions in robust North Indian masala.",
+      "category": "MAINS_AND_BIRYANI",
+      "isVeg": false,
+      "priceInr": 350,
+      "includedInBuffet": true
+    },
+    {
+      "id": "main_mutton_rogan",
+      "name": "Mutton Rogan Josh",
+      "description": "Tender bone-in mutton braised slowly with Kashmiri red chilli and whole spices.",
+      "category": "MAINS_AND_BIRYANI",
+      "isVeg": false,
+      "priceInr": 440,
+      "includedInBuffet": true
+    },
+    {
+      "id": "main_chicken_biryani",
+      "name": "Chicken Dum Biryani",
+      "description": "Fragrant long-grain basmati sealed on dum with spiced chicken and burani raita.",
+      "category": "MAINS_AND_BIRYANI",
+      "isVeg": false,
+      "priceInr": 350,
+      "includedInBuffet": true,
+      "imageKey": "dum_biryani"
+    },
+    {
+      "id": "main_veg_biryani",
+      "name": "Subz Dum Biryani",
+      "description": "Garden vegetables, paneer and caramelized onions layered with saffron rice.",
+      "category": "MAINS_AND_BIRYANI",
+      "isVeg": true,
+      "priceInr": 280,
+      "includedInBuffet": true
+    },
+    {
+      "id": "chinese_hakka",
+      "name": "Veg Hakka Noodles",
+      "description": "High-flame wok noodles with shredded cabbage, carrot and spring onion.",
+      "category": "CHINESE",
+      "isVeg": true,
+      "priceInr": 220,
+      "includedInBuffet": true
+    },
+    {
+      "id": "chinese_chicken_rice",
+      "name": "Chicken Fried Rice",
+      "description": "Smoky wok-tossed rice with diced chicken, egg and aromatic soy.",
+      "category": "CHINESE",
+      "isVeg": false,
+      "priceInr": 260,
+      "includedInBuffet": true
+    },
+    {
+      "id": "chinese_manchurian",
+      "name": "Veg Manchurian Gravy",
+      "description": "Crisp vegetable dumplings in savoury ginger-garlic-soy sauce.",
+      "category": "CHINESE",
+      "isVeg": true,
+      "priceInr": 240,
+      "includedInBuffet": true
+    },
+    {
+      "id": "chinese_chilli_chicken",
+      "name": "Chilli Chicken Gravy",
+      "description": "Tender chicken morsels tossed with green chilli, onions and black pepper.",
+      "category": "CHINESE",
+      "isVeg": false,
+      "priceInr": 310,
+      "includedInBuffet": true
+    },
+    {
+      "id": "bread_butter_naan",
+      "name": "Butter Naan",
+      "description": "Soft clay-oven flatbread brushed generously with melted butter.",
+      "category": "BREADS_AND_RICE",
+      "isVeg": true,
+      "priceInr": 65,
+      "includedInBuffet": true
+    },
+    {
+      "id": "bread_garlic_naan",
+      "name": "Roasted Garlic Naan",
+      "description": "Crisp-edged tandoori naan topped with toasted garlic and coriander.",
+      "category": "BREADS_AND_RICE",
+      "isVeg": true,
+      "priceInr": 80,
+      "includedInBuffet": true
+    },
+    {
+      "id": "bread_tandoori_roti",
+      "name": "Tandoori Roti",
+      "description": "Whole-wheat crisp flatbread straight from the charcoal tandoor.",
+      "category": "BREADS_AND_RICE",
+      "isVeg": true,
+      "priceInr": 40,
+      "includedInBuffet": true
+    },
+    {
+      "id": "bread_jeera_rice",
+      "name": "Jeera Pulao",
+      "description": "Steamed basmati rice tempered with roasted cumin and ghee.",
+      "category": "BREADS_AND_RICE",
+      "isVeg": true,
+      "priceInr": 170,
+      "includedInBuffet": true
+    },
+    {
+      "id": "dessert_gulab_jamun",
+      "name": "Angoori Gulab Jamun",
+      "description": "Warm bite-sized khoya dumplings steeped in cardamom rose syrup.",
+      "category": "DESSERTS_AND_DRINKS",
+      "isVeg": true,
+      "priceInr": 140,
+      "includedInBuffet": true,
+      "imageKey": "dessert_counter"
+    },
+    {
+      "id": "dessert_kulfi",
+      "name": "Malai Pista Kulfi",
+      "description": "Traditional slow-reduced milk kulfi studded with pistachios.",
+      "category": "DESSERTS_AND_DRINKS",
+      "isVeg": true,
+      "priceInr": 150,
+      "includedInBuffet": true
+    },
+    {
+      "id": "dessert_brownie",
+      "name": "Sizzling Walnut Brownie",
+      "description": "Warm chocolate brownie topped with vanilla ice cream and hot fudge.",
+      "category": "DESSERTS_AND_DRINKS",
+      "isVeg": true,
+      "priceInr": 210,
+      "includedInBuffet": true
+    },
+    {
+      "id": "drink_mojito",
+      "name": "Virgin Mint Mojito",
+      "description": "Fresh muddled mint, lime wedges and chilled sparkling fizz.",
+      "category": "DESSERTS_AND_DRINKS",
+      "isVeg": true,
+      "priceInr": 140,
+      "includedInBuffet": false
+    },
+    {
+      "id": "drink_lime_soda",
+      "name": "Fresh Lime Soda",
+      "description": "Sweet, salted or mixed — the perfect palate cleanser with live grill.",
+      "category": "DESSERTS_AND_DRINKS",
+      "isVeg": true,
+      "priceInr": 110,
+      "includedInBuffet": false
+    }
+  ],
+  "galleryPhotos": [
+    {
+      "id": "gal_dining",
+      "caption": "Dining room & buffet",
+      "subtitle": "Spacious 4th-floor dining room at Maheshwari Complex with live buffet counters.",
+      "imageKey": "dining_interior"
+    },
+    {
+      "id": "gal_grill",
+      "caption": "Live from the grill",
+      "subtitle": "Skewers finishing over hot glowing charcoal right at your table.",
+      "imageKey": "hero_grill"
+    },
+    {
+      "id": "gal_paneer",
+      "caption": "Paneer Tikka Angara",
+      "subtitle": "Smoky marinated cottage cheese skewers with charred peppers.",
+      "imageKey": "paneer_tikka"
+    },
+    {
+      "id": "gal_mutton",
+      "caption": "Mutton seekh kabab",
+      "subtitle": "Hand-minced spiced mutton seekh served sizzling on cast iron.",
+      "imageKey": "mutton_seekh"
+    },
+    {
+      "id": "gal_biryani",
+      "caption": "Dum biryani",
+      "subtitle": "Aromatic handi dum biryani — a staple of the main-course counter.",
+      "imageKey": "dum_biryani"
+    },
+    {
+      "id": "gal_fish",
+      "caption": "Fish barbeque",
+      "subtitle": "Ajwain-spiced grilled fish with crisp charred edges.",
+      "imageKey": "fish_bbq"
+    },
+    {
+      "id": "gal_dessert",
+      "caption": "Dessert counter",
+      "subtitle": "Angoori gulab jamun, malai kulfi, brownies and ice cream to finish.",
+      "imageKey": "dessert_counter"
+    }
+  ],
+  "reviewHighlights": [
+    {
+      "title": "The live grill steals the show",
+      "body": "Reviewers keep coming back to the tabletop grill — finishing your own paneer and chicken kebabs over the coals is the part of the meal people describe most."
+    },
+    {
+      "title": "Kebabs people name by name",
+      "body": "Mutton Seekh Kabab, Fish Barbeque and Chicken Pakora get called out again and again, along with the paneer kebabs on the veg side."
+    },
+    {
+      "title": "Made for family dinners",
+      "body": "Birthdays and family get-togethers are a house specialty — a big spread, room for everyone, and happy-hour food deals to stretch the evening."
+    },
+    {
+      "title": "More than barbeque",
+      "body": "North Indian curries, Chinese and biryani round out the buffet, with desserts at the end — so nobody at the table has to compromise."
+    }
+  ],
+  "offers": [
+    {
+      "id": "offer_happy_hour",
+      "badge": "HAPPY HOUR",
+      "title": "Happy-Hour Food Specials",
+      "description": "Enjoy special value on starters and buffet slots during afternoon & early-evening hours.",
+      "validity": "Ask on WhatsApp or call +91 92979 99905 for today's slots"
+    },
+    {
+      "id": "offer_birthday",
+      "badge": "CELEBRATIONS",
+      "title": "Birthday & Family Group Tables",
+      "description": "Hosting a birthday or family get-together? Request our cosy fireplace corner and cake setup when booking.",
+      "validity": "Recommended 1 day in advance for weekends"
+    },
+    {
+      "id": "offer_buffet",
+      "badge": "ALL YOU CAN EAT",
+      "title": "Unlimited Live-Grill Buffet",
+      "description": "Separate Pure Veg and Non-Veg spreads starting approx. ₹600–800 per person — live grill, mains, biryani & desserts included.",
+      "validity": "Available daily · 10:00 AM – 11:30 PM"
+    }
+  ],
+  "bookingOptions": {
+    "timeSlots": [
+      "12:30 PM (Lunch)",
+      "1:30 PM (Lunch)",
+      "2:30 PM (Lunch)",
+      "6:30 PM (Early Dinner)",
+      "7:30 PM (Dinner)",
+      "8:30 PM (Dinner)",
+      "9:30 PM (Late Dinner)"
+    ],
+    "guestOptions": [
+      "2 guests",
+      "4 guests",
+      "6 guests",
+      "8 guests",
+      "10+ guests"
+    ],
+    "occasionOptions": [
+      "Just dinner",
+      "Birthday celebration",
+      "Family get-together",
+      "Anniversary",
+      "Office / Corporate"
+    ],
+    "buffetPreferences": [
+      "Mixed (Veg & Non-Veg)",
+      "Pure Veg Buffet",
+      "Non-Veg Buffet",
+      "À la carte"
+    ]
+  }
+}

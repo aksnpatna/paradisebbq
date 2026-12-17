@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Ember flame icon -->
+    <path
+        android:fillColor="#EA7426"
+        android:pathData="M55.5,24C55.5,24 68,36.5 68,51.5C68,61.2 61.7,69 54,69C46.3,69 40,61.2 40,51.5C40,45 43.2,39.5 46.5,35.8C46.5,39.8 49,42.5 51.5,42.5C50.2,36.2 52.5,29.5 55.5,24Z" />
+    <path
+        android:fillColor="#F5C05A"
+        android:pathData="M54.5,43C54.5,43 61,49.2 61,56.5C61,61.5 57.9,65.5 54,65.5C50.1,65.5 47,61.5 47,56.5C47,52.8 49.2,49.5 51.2,47.5C51.2,50 52.8,51.5 54,51.5C53.2,48.5 53.5,45.5 54.5,43Z" />
+    <!-- Grill grate bars -->
+    <path
+        android:fillColor="#F5EFEA"
+        android:pathData="M34,74h40v3h-40z" />
+    <path
+        android:fillColor="#E5A93C"
+        android:pathData="M39,80h30v2.5h-30z" />
+</vector>
