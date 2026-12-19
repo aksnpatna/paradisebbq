@@ -10,6 +10,20 @@ function isNonEmptyArray<T>(value: unknown): value is T[] {
   return Array.isArray(value) && value.length > 0;
 }
 
+function cleanRemoteInfo(raw: Partial<RestaurantEntity['restaurant']>): Partial<RestaurantEntity['restaurant']> {
+  const cleaned: Record<string, string> = {};
+  Object.entries(raw).forEach(([k, v]) => {
+    if (typeof v !== 'string') return;
+    const trimmed = v.trim();
+    if (!trimmed) return;
+    // Upgrade legacy Google Search review URLs and dead placeholder domain automatically
+    if (k === 'googleReviewsUrl' && /google\.com\/search\?q=/i.test(trimmed)) return;
+    if (k === 'websiteUrl' && /^https?:\/\/(www\.)?paradisethebarbeque\.com\/?$/i.test(trimmed)) return;
+    cleaned[k] = trimmed;
+  });
+  return cleaned as Partial<RestaurantEntity['restaurant']>;
+}
+
 function mergeWithBundled(candidate: unknown): RestaurantEntity | null {
   if (!candidate || typeof candidate !== 'object') return null;
   const raw = candidate as Partial<RestaurantEntity>;
@@ -18,7 +32,7 @@ function mergeWithBundled(candidate: unknown): RestaurantEntity | null {
   return {
     restaurant: {
       ...bundledRestaurantEntity.restaurant,
-      ...raw.restaurant
+      ...cleanRemoteInfo(raw.restaurant)
     },
     weeklyHours: isNonEmptyArray(raw.weeklyHours)
       ? raw.weeklyHours
@@ -109,7 +123,21 @@ export function buildWhatsAppUrl(
 }
 
 export function buildDirectionsUrl(
+  googleMapsUrl: string | undefined = bundledRestaurantEntity.restaurant.googleMapsUrl,
   mapQuery: string = bundledRestaurantEntity.restaurant.mapQuery
 ): string {
+  if (googleMapsUrl && googleMapsUrl.trim()) {
+    return googleMapsUrl.trim();
+  }
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
+}
+
+export function buildMapEmbedUrl(
+  googleCid: string | undefined = bundledRestaurantEntity.restaurant.googleCid,
+  mapQuery: string = bundledRestaurantEntity.restaurant.mapQuery
+): string {
+  if (googleCid && /^\d+$/.test(googleCid.trim())) {
+    return `https://maps.google.com/maps?cid=${googleCid.trim()}&z=16&output=embed`;
+  }
+  return `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
 }

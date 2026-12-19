@@ -45,11 +45,23 @@ object RestaurantData {
         private set
     var WEBSITE_URL: String = "https://paradisebbq.akstest.win/"
         private set
+    var GOOGLE_MAPS_URL: String =
+        "https://www.google.com/maps/place/Paradise+-+The+Barbeque/@25.5995836,85.1477401,17z/data=!3m1!4b1!4m6!3m5!1s0x39ed59494cbcd675:0xd202a1039be391c8!8m2!3d25.5995836!4d85.1477401!16s%2Fg%2F11xt5msvl4"
+        private set
     var GOOGLE_RESERVE_URL: String =
         "https://www.google.com/maps/reserve/v/dine/c/ic64QTvliXs?source=pa&opi=89978449&hl=en-AU"
         private set
     var GOOGLE_REVIEWS_URL: String =
-        "https://www.google.com/search?q=Paradise+-+The+Barbeque+Kankarbagh+Patna+reviews"
+        "https://www.google.com/maps/place/Paradise+-+The+Barbeque/@25.5995836,85.1477401,17z/data=!4m8!3m7!1s0x39ed59494cbcd675:0xd202a1039be391c8!8m2!3d25.5995836!4d85.1477401!9m1!1b1!16s%2Fg%2F11xt5msvl4"
+        private set
+    var INSTAGRAM_URL: String = "https://www.instagram.com/paradisebarbeque/"
+        private set
+    var FACEBOOK_URL: String = "https://www.facebook.com/p/Paradise-The-Barbeque-61580145231130/"
+        private set
+    var ZOMATO_URL: String = "https://www.zomato.com/patna/paradise-the-barbeque-kankarbagh"
+        private set
+    var EAZYDINER_URL: String =
+        "https://www.eazydiner.com/patna/paradise-the-barbeque-kankarbagh-patna-708908"
         private set
     var ADDRESS: String =
         "4th Floor, Maheshwari Complex, near Shalimar Sweets, Kankarbagh Colony More, Kankarbagh, Mithapur, Patna, Bihar 800020"
@@ -60,9 +72,9 @@ object RestaurantData {
     var MAP_QUERY: String =
         "Paradise - The Barbeque, 4th Floor, Maheshwari Complex, Kankarbagh Colony More, Patna 800020"
         private set
-    var RATING: String = "4.8"
+    var RATING: String = "4.7"
         private set
-    var REVIEW_COUNT: String = "847"
+    var REVIEW_COUNT: String = "867"
         private set
     var COST_FOR_TWO: String = "₹1,200 – ₹1,500"
         private set
@@ -165,9 +177,20 @@ object RestaurantData {
             PHONE_DISPLAY = info.optNonBlank("phoneDisplay", PHONE_DISPLAY)
             PHONE_RAW = info.optNonBlank("phoneRaw", PHONE_RAW)
             WHATSAPP_NUMBER = info.optNonBlank("whatsappNumber", WHATSAPP_NUMBER)
-            WEBSITE_URL = info.optNonBlank("websiteUrl", WEBSITE_URL)
+            val rawWebsite = info.optNonBlank("websiteUrl", WEBSITE_URL)
+            if (!rawWebsite.matches(Regex("^https?://(www\\.)?paradisethebarbeque\\.com/?$", RegexOption.IGNORE_CASE))) {
+                WEBSITE_URL = rawWebsite
+            }
+            GOOGLE_MAPS_URL = info.optNonBlank("googleMapsUrl", GOOGLE_MAPS_URL)
             GOOGLE_RESERVE_URL = info.optNonBlank("googleReserveUrl", GOOGLE_RESERVE_URL)
-            GOOGLE_REVIEWS_URL = info.optNonBlank("googleReviewsUrl", GOOGLE_REVIEWS_URL)
+            val rawReviews = info.optNonBlank("googleReviewsUrl", GOOGLE_REVIEWS_URL)
+            if (!rawReviews.contains("google.com/search?q=", ignoreCase = true)) {
+                GOOGLE_REVIEWS_URL = rawReviews
+            }
+            INSTAGRAM_URL = info.optNonBlank("instagramUrl", INSTAGRAM_URL)
+            FACEBOOK_URL = info.optNonBlank("facebookUrl", FACEBOOK_URL)
+            ZOMATO_URL = info.optNonBlank("zomatoUrl", ZOMATO_URL)
+            EAZYDINER_URL = info.optNonBlank("eazyDinerUrl", EAZYDINER_URL)
             ADDRESS = info.optNonBlank("address", ADDRESS)
             SHORT_ADDRESS = info.optNonBlank("shortAddress", SHORT_ADDRESS)
             MAP_QUERY = info.optNonBlank("mapQuery", MAP_QUERY)

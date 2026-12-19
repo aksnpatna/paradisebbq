@@ -14,16 +14,14 @@ object AndroidIntents {
     }
 
     fun openDirections(context: Context) {
-        val encodedQuery = Uri.encode(RestaurantData.MAP_QUERY)
-        val geoUri = Uri.parse("geo:0,0?q=$encodedQuery")
-        val mapIntent = Intent(Intent.ACTION_VIEW, geoUri).apply {
+        val mapsUri = Uri.parse(RestaurantData.GOOGLE_MAPS_URL)
+        val mapIntent = Intent(Intent.ACTION_VIEW, mapsUri).apply {
             setPackage("com.google.android.apps.maps")
         }
         if (mapIntent.resolveActivity(context.packageManager) != null) {
             context.startActivity(mapIntent)
         } else {
-            val webUri = Uri.parse("https://www.google.com/maps/search/?api=1&query=$encodedQuery")
-            safeStartActivity(context, Intent(Intent.ACTION_VIEW, webUri), "Unable to open maps")
+            safeStartActivity(context, Intent(Intent.ACTION_VIEW, mapsUri), "Unable to open maps")
         }
     }
 

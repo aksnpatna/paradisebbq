@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import {
   buildDirectionsUrl,
+  buildMapEmbedUrl,
   buildWhatsAppUrl,
   fetchLiveRestaurantEntity,
   imagePath,
@@ -436,7 +437,7 @@ export default function App() {
                 See the Menu
               </a>
               <a
-                href={buildDirectionsUrl(restaurant.mapQuery)}
+                href={buildDirectionsUrl(restaurant.googleMapsUrl, restaurant.mapQuery)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-outline"
@@ -831,8 +832,32 @@ export default function App() {
                 rel="noopener noreferrer"
                 className="btn btn-outline-ember"
               >
-                Read them on Google
+                Read them on Google <ExternalLink size={14} />
               </a>
+              {(restaurant.zomatoUrl || restaurant.eazyDinerUrl) && (
+                <div className="review-platform-links">
+                  {restaurant.zomatoUrl && (
+                    <a
+                      href={restaurant.zomatoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="social-chip social-zomato"
+                    >
+                      Zomato <ExternalLink size={12} />
+                    </a>
+                  )}
+                  {restaurant.eazyDinerUrl && (
+                    <a
+                      href={restaurant.eazyDinerUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="social-chip social-eazydiner"
+                    >
+                      EazyDiner <ExternalLink size={12} />
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
 
             <div className="two-col" style={{ gap: 14 }}>
@@ -895,6 +920,26 @@ export default function App() {
                 >
                   Reserve via Google <ExternalLink size={14} />
                 </a>
+                {restaurant.eazyDinerUrl && (
+                  <a
+                    href={restaurant.eazyDinerUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-outline"
+                  >
+                    Book on EazyDiner <ExternalLink size={14} />
+                  </a>
+                )}
+                {restaurant.zomatoUrl && (
+                  <a
+                    href={restaurant.zomatoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-outline"
+                  >
+                    View on Zomato <ExternalLink size={14} />
+                  </a>
+                )}
               </div>
 
               <div style={{ color: 'var(--text-muted)', fontSize: 13.5 }}>
@@ -1094,7 +1139,7 @@ export default function App() {
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 20 }}>
                 <a
-                  href={buildDirectionsUrl(restaurant.mapQuery)}
+                  href={buildDirectionsUrl(restaurant.googleMapsUrl, restaurant.mapQuery)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-ember"
@@ -1105,14 +1150,67 @@ export default function App() {
                   <Phone size={15} /> Call us
                 </a>
                 <a
-                  href={restaurant.websiteUrl}
+                  href={restaurant.googleReviewsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-outline"
                 >
-                  Website <ExternalLink size={14} />
+                  Google Reviews <ExternalLink size={14} />
                 </a>
               </div>
+
+              {(restaurant.instagramUrl ||
+                restaurant.facebookUrl ||
+                restaurant.zomatoUrl ||
+                restaurant.eazyDinerUrl) && (
+                <div style={{ marginTop: 18 }}>
+                  <div className="hero-meta-label" style={{ marginBottom: 8 }}>
+                    Follow &amp; Find Us Online
+                  </div>
+                  <div className="social-links-row">
+                    {restaurant.instagramUrl && (
+                      <a
+                        href={restaurant.instagramUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="social-chip social-instagram"
+                      >
+                        Instagram <ExternalLink size={12} />
+                      </a>
+                    )}
+                    {restaurant.facebookUrl && (
+                      <a
+                        href={restaurant.facebookUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="social-chip social-facebook"
+                      >
+                        Facebook <ExternalLink size={12} />
+                      </a>
+                    )}
+                    {restaurant.zomatoUrl && (
+                      <a
+                        href={restaurant.zomatoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="social-chip social-zomato"
+                      >
+                        Zomato <ExternalLink size={12} />
+                      </a>
+                    )}
+                    {restaurant.eazyDinerUrl && (
+                      <a
+                        href={restaurant.eazyDinerUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="social-chip social-eazydiner"
+                      >
+                        EazyDiner <ExternalLink size={12} />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
 
             <iframe
@@ -1120,7 +1218,7 @@ export default function App() {
               className="map-frame"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              src={`https://maps.google.com/maps?q=${encodeURIComponent(restaurant.mapQuery)}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
+              src={buildMapEmbedUrl(restaurant.googleCid, restaurant.mapQuery)}
             />
           </div>
 
@@ -1150,11 +1248,39 @@ export default function App() {
 
       <footer className="site-footer">
         <div className="container">
-          <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
             <span>
               © {new Date().getFullYear()} {restaurant.name} · Kankarbagh, Patna
             </span>
-            <span>All-You-Can-Eat Live Grill · Open Daily {restaurant.dailyHours}</span>
+            <div className="footer-social-links">
+              {restaurant.instagramUrl && (
+                <a href={restaurant.instagramUrl} target="_blank" rel="noopener noreferrer">
+                  Instagram
+                </a>
+              )}
+              {restaurant.facebookUrl && (
+                <a href={restaurant.facebookUrl} target="_blank" rel="noopener noreferrer">
+                  Facebook
+                </a>
+              )}
+              {restaurant.zomatoUrl && (
+                <a href={restaurant.zomatoUrl} target="_blank" rel="noopener noreferrer">
+                  Zomato
+                </a>
+              )}
+              {restaurant.eazyDinerUrl && (
+                <a href={restaurant.eazyDinerUrl} target="_blank" rel="noopener noreferrer">
+                  EazyDiner
+                </a>
+              )}
+              <a
+                href={buildDirectionsUrl(restaurant.googleMapsUrl, restaurant.mapQuery)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Google Maps
+              </a>
+            </div>
           </div>
 
           <div className="footer-legal">

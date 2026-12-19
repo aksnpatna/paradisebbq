@@ -24,8 +24,14 @@ export interface RestaurantInfo {
   phoneRaw: string;
   whatsappNumber: string;
   websiteUrl: string;
+  googleMapsUrl?: string;
+  googleCid?: string;
   googleReserveUrl: string;
   googleReviewsUrl: string;
+  instagramUrl?: string;
+  facebookUrl?: string;
+  zomatoUrl?: string;
+  eazyDinerUrl?: string;
   address: string;
   shortAddress: string;
   mapQuery: string;

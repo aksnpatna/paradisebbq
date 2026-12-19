@@ -901,3 +901,74 @@ textarea {
     font-size: 28px;
   }
 }
+
+/* Social & Dining Platform Chips */
+.social-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.review-platform-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.social-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border: 1px solid var(--border-warm);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+}
+
+.social-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--gold);
+  background: var(--bg-card-elevated);
+}
+
+.social-instagram:hover {
+  border-color: #e1306c;
+  color: #f9a8d4;
+}
+
+.social-facebook:hover {
+  border-color: #3b82f6;
+  color: #93c5fd;
+}
+
+.social-zomato:hover {
+  border-color: #ef4444;
+  color: #fca5a5;
+}
+
+.social-eazydiner:hover {
+  border-color: #f97316;
+  color: #fdba74;
+}
+
+.footer-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 13px;
+}
+
+.footer-social-links a {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.footer-social-links a:hover {
+  text-decoration: underline;
+}
