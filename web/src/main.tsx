@@ -1,11 +1,43 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import './styles.css';
 
+const AdminPanel = lazy(() => import('./AdminPanel'));
+
+function isAdminRoute(): boolean {
+  const path = window.location.pathname.replace(/\/+$/, '');
+  if (path === '/admin') return true;
+  const params = new URLSearchParams(window.location.search);
+  return params.get('admin') === '1';
+}
+
+const showAdmin = isAdminRoute();
+
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <App />
+    {showAdmin ? (
+      <Suspense
+        fallback={
+          <div
+            style={{
+              minHeight: '100vh',
+              display: 'grid',
+              placeItems: 'center',
+              background: '#120c07',
+              color: '#f6f0ea',
+              fontSize: 15
+            }}
+          >
+            Loading Owner Console...
+          </div>
+        }
+      >
+        <AdminPanel />
+      </Suspense>
+    ) : (
+      <App />
+    )}
   </React.StrictMode>
 );
 
