@@ -3,11 +3,10 @@ package com.paradisethebarbeque.app.model
 import androidx.annotation.DrawableRes
 
 enum class MenuCategory(val label: String) {
-    FROM_THE_GRILL("From the Grill"),
     STARTERS("Starters"),
     MAINS_AND_BIRYANI("Mains & Biryani"),
     CHINESE("Chinese"),
-    BREADS_AND_RICE("Breads & Rice"),
+    BREADS_AND_RICE("Breads"),
     DESSERTS_AND_DRINKS("Desserts & Drinks")
 }
 

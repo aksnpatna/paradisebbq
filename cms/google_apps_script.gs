@@ -30,20 +30,20 @@ const MAX_FAILED_ATTEMPTS = 5;
 const LOCKOUT_TTL_SEC = 900; // 15-minute cooldown after 5 failed PIN attempts
 
 const CATEGORY_KEY_TO_LABEL = {
-  FROM_THE_GRILL: 'From the Grill',
   STARTERS: 'Starters',
   MAINS_AND_BIRYANI: 'Mains & Biryani',
   CHINESE: 'Chinese',
-  BREADS_AND_RICE: 'Breads & Rice',
+  BREADS_AND_RICE: 'Breads',
   DESSERTS_AND_DRINKS: 'Desserts & Drinks'
 };
 
 const CATEGORY_LABEL_TO_KEY = {
-  'from the grill': 'FROM_THE_GRILL',
+  'from the grill': 'STARTERS',
   starters: 'STARTERS',
   'mains & biryani': 'MAINS_AND_BIRYANI',
   'mains and biryani': 'MAINS_AND_BIRYANI',
   chinese: 'CHINESE',
+  breads: 'BREADS_AND_RICE',
   'breads & rice': 'BREADS_AND_RICE',
   'breads and rice': 'BREADS_AND_RICE',
   'desserts & drinks': 'DESSERTS_AND_DRINKS',

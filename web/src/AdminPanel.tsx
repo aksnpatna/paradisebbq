@@ -72,8 +72,23 @@ const INFO_FIELDS: Array<{
   { key: 'address', label: 'Full Address', placeholder: 'Full restaurant address', multiline: true }
 ];
 
+function normalizeAdminCategory(cat: unknown): MenuCategoryKey {
+  const key = String(cat || '').trim().toUpperCase();
+  if (key in MENU_CATEGORY_LABELS) return key as MenuCategoryKey;
+  return 'STARTERS';
+}
+
 function clonePayload(data: AdminCmsPayload): AdminCmsPayload {
-  return JSON.parse(JSON.stringify(data)) as AdminCmsPayload;
+  const copy = JSON.parse(JSON.stringify(data)) as AdminCmsPayload;
+  copy.fullMenu = (copy.fullMenu || []).map((item) => ({
+    ...item,
+    category: normalizeAdminCategory(item.category)
+  }));
+  copy.signatureDishes = (copy.signatureDishes || []).map((item) => ({
+    ...item,
+    category: normalizeAdminCategory(item.category)
+  }));
+  return copy;
 }
 
 function makeTempId(prefix: string): string {

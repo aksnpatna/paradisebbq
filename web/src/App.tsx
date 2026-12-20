@@ -98,7 +98,7 @@ export default function App() {
   } = entity;
 
   const [selectedCategory, setSelectedCategory] =
-    useState<MenuCategoryKey>('FROM_THE_GRILL');
+    useState<MenuCategoryKey>('STARTERS');
   const [vegOnly, setVegOnly] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [cart, setCart] = useState<Record<string, number>>({});

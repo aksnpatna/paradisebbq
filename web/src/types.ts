@@ -1,5 +1,4 @@
 export type MenuCategoryKey =
-  | 'FROM_THE_GRILL'
   | 'STARTERS'
   | 'MAINS_AND_BIRYANI'
   | 'CHINESE'
@@ -7,11 +6,10 @@ export type MenuCategoryKey =
   | 'DESSERTS_AND_DRINKS';
 
 export const MENU_CATEGORY_LABELS: Record<MenuCategoryKey, string> = {
-  FROM_THE_GRILL: 'From the Grill',
   STARTERS: 'Starters',
   MAINS_AND_BIRYANI: 'Mains & Biryani',
   CHINESE: 'Chinese',
-  BREADS_AND_RICE: 'Breads & Rice',
+  BREADS_AND_RICE: 'Breads',
   DESSERTS_AND_DRINKS: 'Desserts & Drinks'
 };
 

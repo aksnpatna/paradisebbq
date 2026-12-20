@@ -17,7 +17,7 @@ import kotlinx.coroutines.launch
 import java.util.UUID
 
 data class ParadiseUiState(
-    val selectedCategory: MenuCategory = MenuCategory.FROM_THE_GRILL,
+    val selectedCategory: MenuCategory = MenuCategory.STARTERS,
     val vegOnly: Boolean = false,
     val searchQuery: String = "",
     val cartQuantities: Map<String, Int> = emptyMap(),

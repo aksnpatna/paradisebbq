@@ -1,5 +1,5 @@
 import rawEntity from '../../shared/restaurant_data.json';
-import type { RestaurantEntity } from './types';
+import { MENU_CATEGORY_LABELS, type MenuCategoryKey, type MenuItem, type RestaurantEntity } from './types';
 
 export const bundledRestaurantEntity = rawEntity as RestaurantEntity;
 export const restaurantEntity = bundledRestaurantEntity;
@@ -24,6 +24,19 @@ function cleanRemoteInfo(raw: Partial<RestaurantEntity['restaurant']>): Partial<
   return cleaned as Partial<RestaurantEntity['restaurant']>;
 }
 
+function normalizeCategoryKey(cat: unknown): MenuCategoryKey {
+  const key = String(cat || '').trim().toUpperCase();
+  if (key in MENU_CATEGORY_LABELS) return key as MenuCategoryKey;
+  return 'STARTERS';
+}
+
+function normalizeMenuItems(items: MenuItem[]): MenuItem[] {
+  return items.map((item) => ({
+    ...item,
+    category: normalizeCategoryKey(item.category)
+  }));
+}
+
 function mergeWithBundled(candidate: unknown): RestaurantEntity | null {
   if (!candidate || typeof candidate !== 'object') return null;
   const raw = candidate as Partial<RestaurantEntity>;
@@ -41,10 +54,10 @@ function mergeWithBundled(candidate: unknown): RestaurantEntity | null {
       ? raw.buffetPackages
       : bundledRestaurantEntity.buffetPackages,
     signatureDishes: isNonEmptyArray(raw.signatureDishes)
-      ? raw.signatureDishes
+      ? normalizeMenuItems(raw.signatureDishes)
       : bundledRestaurantEntity.signatureDishes,
     fullMenu: isNonEmptyArray(raw.fullMenu)
-      ? raw.fullMenu
+      ? normalizeMenuItems(raw.fullMenu)
       : bundledRestaurantEntity.fullMenu,
     galleryPhotos: isNonEmptyArray(raw.galleryPhotos)
       ? raw.galleryPhotos
